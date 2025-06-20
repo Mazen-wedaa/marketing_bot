@@ -1,0 +1,8 @@
+[build]
+buildCommand = "npm install && pip install -r requirements.txt"
+
+[deploy]
+startCommand = "node whatsapp-bot/index.js & python telegram-bot/bot.py"
+healthcheckPath = "/dashboard"
+healthcheckPort = 3000
+

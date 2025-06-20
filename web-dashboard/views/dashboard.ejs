@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bot Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <h1>Bot Dashboard</h1>
+  
+  <div class="stats">
+    <h2>Message Statistics</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Segment</th>
+          <th>Count</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% counts.forEach(item => { %>
+          <tr>
+            <td><%= item.type %></td>
+            <td><%= item.segment %></td>
+            <td><%= item.count %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="logs">
+    <h2>Recent Messages</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Phone</th>
+          <th>Type</th>
+          <th>Time</th>
+          <th>Content</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% logs.forEach(log => { %>
+          <tr>
+            <td><%= log.phone %></td>
+            <td><%= log.type %></td>
+            <td><%= new Date(log.timestamp).toLocaleString() %></td>
+            <td><%= log.content %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+  
+  <div class="send-form">
+    <h2>Send Message</h2>
+    <form action="/send" method="post">
+      <label>Phone Number: <input type="text" name="number" required></label>
+      <label>Type:
+        <select name="type">
+          <option value="offer">Offer</option>
+          <option value="reminder">Reminder</option>
+          <option value="discount">Discount</option>
+        </select>
+      </label>
+      <label>Segment:
+        <select name="segment">
+          <option value="new">New</option>
+          <option value="VIP">VIP</option>
+          <option value="engaged">Engaged</option>
+        </select>
+      </label>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>
+
