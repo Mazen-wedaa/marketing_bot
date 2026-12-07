@@ -51,3 +51,7 @@ python telegram-bot/bot.py
 - **Dashboard**: `http://localhost:3000/dashboard`
 
 
+
+## Security
+
+All API keys and bot tokens must be supplied through environment variables. Never commit `.env` files, WhatsApp session data, or real customer phone numbers. Revoke and replace any credential that has ever been committed to Git.
